@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #0a0a0a;
+  --color-neon-green: #39ff14;
+  --color-terminal-green: #4af626;
+}
+
+body {
+  background-color: #0a0a0a;
+  /* Hardcoded fallback */
+  background-color: var(--color-dark-bg, #0a0a0a);
+  color: #39ff14;
+  /* Hardcoded fallback */
+  color: var(--color-neon-green, #39ff14);
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  width: 100%;
+  border: 1px solid rgba(57, 255, 20, 0.1);
+  /* Subtle indicator */
+}
+
+/* Dread Animations */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translate(-5px, 0);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate(5px, 0);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
